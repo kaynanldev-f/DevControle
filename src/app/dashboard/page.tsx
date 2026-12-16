@@ -1,5 +1,4 @@
 import { Container } from "@/components/container";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { TicketItem } from "@/app/dashboard/components/ticket";
 import { protectRoute } from "@/utils/protectRoute";

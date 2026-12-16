@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   const { name, email, phone, userId } = await request.json();
 
   try {
-    const customer = await prisma.customer.create({
+    await prisma.customer.create({
       data: {
         name,
         email,
@@ -15,6 +15,7 @@ export async function POST(request: NextRequest) {
         userId,
       },
     });
+    console.log("Customer created successfully");
     return NextResponse.json({ message: "Cliente cadastrado com sucesso!" });
   } catch (error) {
     console.error("Error creating customer:", error);

@@ -5,6 +5,10 @@ import { useForm } from "react-hook-form";
 import { Container } from "@/components/container";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Input from "@/components/input";
+import api from "@/lib/axios";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+
 const schema = z.object({
   name: z.string().min(1, "O nome é obrigatório"),
   email: z.string().email("Email inválido"),
@@ -29,9 +33,26 @@ export default function NewCustomer() {
     resolver: zodResolver(schema),
   });
 
-  function handleRegister(data: formData) {
-    console.log(data);
+  const router = useRouter();
+  const { data: session, status } = useSession();
+
+  async function handleRegister(data: formData) {
+    if (status !== "authenticated") {
+      return;
+    }
+    try {
+      await api.post("/api/customer", {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        userId: session?.user?.id,
+      });
+      router.push("/dashboard/customer");
+    } catch (error) {
+      console.error("Error creating customer:", error);
+    }
   }
+
   return (
     <Container>
       <form onSubmit={handleSubmit(handleRegister)}>
