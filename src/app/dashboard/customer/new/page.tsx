@@ -4,12 +4,13 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { Container } from "@/components/container";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Input from "@/components/input";
 const schema = z.object({
   name: z.string().min(1, "O nome é obrigatório"),
   email: z.string().email("Email inválido"),
   phone: z.string().refine(
     (value) => {
-      /^\(?[1-9]{2}\)?\s?9\d{4}-?\d{4}$/.test(value);
+      return /^\(?[1-9]{2}\)?\s?9?[0-9]{4}-?[0-9]{4}$/.test(value);
     },
     {
       message: "O número de telefone deve estar no formato (99) 99999-9999",
@@ -27,9 +28,57 @@ export default function NewCustomer() {
   } = useForm<formData>({
     resolver: zodResolver(schema),
   });
+
+  function handleRegister(data: formData) {
+    console.log(data);
+  }
   return (
     <Container>
-      <h1> Pagina cadastro cliente</h1>
+      <form onSubmit={handleSubmit(handleRegister)}>
+        <label className="mb-3 text-lg font-medium" htmlFor="name">
+          Nome completo:
+        </label>
+        <Input
+          name="name"
+          type="text"
+          placeholder="Digite o nome completo"
+          register={register}
+          error={errors.name?.message}
+        />
+
+        <div className="flex gap-3 mb-6 mt-4">
+          <div className="flex flex-1 flex-col">
+            <label className="mb-3 text-lg font-medium" htmlFor="phone">
+              Telefone:
+            </label>
+            <Input
+              name="phone"
+              type="text"
+              placeholder="Digite o telefone"
+              register={register}
+              error={errors.phone?.message}
+            />
+          </div>
+          <div className="flex flex-1 flex-col">
+            <label className="mb-3 text-lg font-medium" htmlFor="email">
+              Email:
+            </label>
+            <Input
+              name="email"
+              type="text"
+              placeholder="Digite o email"
+              register={register}
+              error={errors.email?.message}
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          className="w-full bg-blue-500 px-4 py-2 rounded text-white"
+        >
+          Cadastrar
+        </button>
+      </form>
     </Container>
   );
 }
