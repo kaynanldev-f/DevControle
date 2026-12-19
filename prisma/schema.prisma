@@ -27,6 +27,7 @@ model Ticket {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
   title       String
   description String
+  status     String   @default("Aberto")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

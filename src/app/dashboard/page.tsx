@@ -2,9 +2,21 @@ import { Container } from "@/components/container";
 import Link from "next/link";
 import { TicketItem } from "@/app/dashboard/components/ticket";
 import { protectRoute } from "@/utils/protectRoute";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
 export default async function Dashboard() {
   await protectRoute();
+  const session = await auth();
+
+  const tickets = await prisma.ticket.findMany({
+    where: {
+      userId: session?.user.id,
+    },
+    include: {
+      customer: true,
+    },
+  });
   return (
     <Container>
       <main className="mt-9 mb-2">
@@ -30,9 +42,13 @@ export default async function Dashboard() {
             </tr>
           </thead>
           <tbody>
-            <TicketItem />
-
-            <TicketItem />
+            {tickets.map((ticket) => (
+              <TicketItem
+                key={ticket.id}
+                ticket={ticket}
+                customer={ticket.customer}
+              />
+            ))}
           </tbody>
         </table>
       </main>
