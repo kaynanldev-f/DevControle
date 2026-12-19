@@ -15,12 +15,38 @@ export async function POST(request: NextRequest) {
         userId,
       },
     });
-    console.log("Customer created successfully");
+
     return NextResponse.json({ message: "Cliente cadastrado com sucesso!" });
   } catch (error) {
-    console.error("Error creating customer:", error);
     return NextResponse.json(
       { error: "Failed to create customer" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  await protectRoute();
+  const userId = request.nextUrl.searchParams.get("id");
+
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Failed to delete customer" },
+      { status: 400 },
+    );
+  }
+  try {
+    await prisma.customer.delete({
+      where: {
+        id: userId as string,
+      },
+    });
+    return NextResponse.json({
+      message: "Cliente excluído com sucesso",
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Failed to delete customer" },
       { status: 500 },
     );
   }
