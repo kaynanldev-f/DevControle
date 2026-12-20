@@ -3,6 +3,8 @@ import { protectRoute } from "@/utils/protectRoute";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+
 export default async function NewTicket() {
   await protectRoute();
   const session = await auth();
@@ -37,6 +39,7 @@ export default async function NewTicket() {
     });
 
     console.log("Chamado criado com sucesso!");
+    redirect("/dashboard");
   }
 
   return (
