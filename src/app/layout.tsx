@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import { SessionProvider } from "next-auth/react";
-
+import { ModalProvider } from "@/providers/modalContext";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -19,8 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SessionProvider>
-          <Header />
-          {children}
+          <ModalProvider>
+            <Header />
+            {children}
+          </ModalProvider>
         </SessionProvider>
       </body>
     </html>

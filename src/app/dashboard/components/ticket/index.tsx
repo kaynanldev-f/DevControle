@@ -4,6 +4,8 @@ import type { Ticket } from "@/types/ticketTypes";
 import type { Customer } from "@/types/customerTypes";
 import api from "@/lib/axios";
 import { useRouter } from "next/navigation";
+import { useContext } from "react";
+import { ModalContext } from "@/providers/modalContext";
 interface TicketItemProps {
   ticket: Ticket;
   customer: Customer;
@@ -11,7 +13,7 @@ interface TicketItemProps {
 
 export function TicketItem({ ticket, customer }: TicketItemProps) {
   const router = useRouter();
-
+  const { handleVisibleChange, setDetailsTicket } = useContext(ModalContext);
   async function handleDeleteTicket(ticketId: string) {
     try {
       await api.patch(`/api/ticket`, {
@@ -24,6 +26,15 @@ export function TicketItem({ ticket, customer }: TicketItemProps) {
     }
   }
 
+  function handleModalButton() {
+    handleVisibleChange();
+    setDetailsTicket({
+      customer: customer,
+      ticket: ticket,
+    });
+
+    console.log("clicou", customer, ticket);
+  }
   return (
     <>
       <tr className="border-b-2 border-b-slate-200 h-16 last:border-b-0 bg-slate-100 hover:bg-gray-200 duration-300">
@@ -45,7 +56,7 @@ export function TicketItem({ ticket, customer }: TicketItemProps) {
             />
           </button>
           <button>
-            <FiFile size={24} color="#3b82f6" />
+            <FiFile size={24} color="#3b82f6" onClick={handleModalButton} />
           </button>
         </td>
       </tr>
