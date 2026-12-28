@@ -18,7 +18,7 @@ interface TicketInfo {
 export const ModalContext = createContext({} as ModalProviderProps);
 
 export function ModalProvider({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [ticket, setTicket] = useState<TicketInfo>();
   function handleVisibleChange() {
     setVisible(!visible);
@@ -31,7 +31,9 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     <ModalContext.Provider
       value={{ visible, handleVisibleChange, ticket, setDetailsTicket }}
     >
-      {visible && <ModalTicket />}
+      {visible && (
+        <ModalTicket ticket={ticket?.ticket!} customer={ticket?.customer!} />
+      )}
       {children}
     </ModalContext.Provider>
   );

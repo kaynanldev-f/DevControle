@@ -1,8 +1,13 @@
 "use client";
 import { useContext, useRef, MouseEvent } from "react";
 import { ModalContext } from "@/providers/modalContext";
-
-export function ModalTicket() {
+import { Customer } from "@/types/customerTypes";
+import { Ticket } from "@/types/ticketTypes";
+interface ticketProps {
+  ticket: Ticket;
+  customer: Customer;
+}
+export function ModalTicket(details: ticketProps) {
   const { handleVisibleChange } = useContext(ModalContext);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
@@ -33,12 +38,12 @@ export function ModalTicket() {
 
         <div className="flex flex-wrap gap-1 mb-2">
           <h2 className="font-bold">Nome:</h2>
-          <p>Problema no pc</p>
+          <p>{details.ticket?.title}</p>
         </div>
 
         <div className="flex flex-wrap flex-col gap-1 mb-2">
           <h2 className="font-bold">Descrição:</h2>
-          <p>Teste aqui da descricao</p>
+          <p>{details.ticket?.description}</p>
         </div>
 
         <div className="w-full border-b-[1.5px] my-4"></div>
@@ -46,22 +51,17 @@ export function ModalTicket() {
 
         <div className="flex flex-wrap gap-1 mb-2">
           <h2 className="font-bold">Nome:</h2>
-          <p>Mercado</p>
+          <p>{details.ticket?.userId}</p>
         </div>
 
         <div className="flex flex-wrap gap-1 mb-2">
           <h2 className="font-bold">Telefone:</h2>
-          <p>1199999</p>
+          <p>{details.customer?.phone}</p>
         </div>
 
         <div className="flex flex-wrap gap-1 mb-2">
           <h2 className="font-bold">Email:</h2>
-          <p>teste@teste.com</p>
-        </div>
-
-        <div className="flex flex-wrap gap-1 mb-2">
-          <h2 className="font-bold">Endereço:</h2>
-          <p>Rua teste</p>
+          <p>{details.customer?.email}</p>
         </div>
       </div>
     </div>
