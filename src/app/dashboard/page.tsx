@@ -44,13 +44,7 @@ export default async function Dashboard() {
           <tbody>
             {tickets.map(
               (ticket) =>
-                ticket.status !== "Fechado" && (
-                  <TicketItem
-                    key={ticket.id}
-                    ticket={ticket}
-                    customer={ticket.customer}
-                  />
-                ),
+                ticket.status !== "Fechado" && <TicketItem key={ticket.id} />,
             )}
           </tbody>
         </table>
